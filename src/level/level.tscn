@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://cosgek3cqlq6x"]
+
+[ext_resource type="Script" uid="uid://l7hb8jjnbren" path="res://src/level/level.gd" id="1_af42n"]
+[ext_resource type="Texture2D" uid="uid://bynwh4wxuwneo" path="res://assets/art/pong_background.png" id="2_af42n"]
+[ext_resource type="PackedScene" uid="uid://70hwcmaokalb" path="res://src/entities/paddle/paddle.tscn" id="2_xv147"]
+[ext_resource type="FontFile" uid="uid://c0tj24qwi4tu4" path="res://assets/fonts/Kenney Pixel.ttf" id="3_5vox1"]
+[ext_resource type="PackedScene" uid="uid://dxv6xn3apg8e3" path="res://src/entities/ball/ball.tscn" id="4_mpbj7"]
+[ext_resource type="Shape2D" uid="uid://tbpvl5raah1q" path="res://src/resources/boundry_size.tres" id="4_ob0n7"]
+[ext_resource type="PackedScene" uid="uid://jadmmk275m3q" path="res://src/ui/main_menu/main_menu.tscn" id="4_p6v4a"]
+[ext_resource type="PackedScene" uid="uid://dlfntnx0ru3k7" path="res://src/ui/retry_menu/retry_menu.tscn" id="5_5suky"]
+[ext_resource type="Shape2D" uid="uid://bpmkyf3wa03dy" path="res://src/resources/score_zone_size.tres" id="5_p6v4a"]
+[ext_resource type="Script" uid="uid://bxdqlhw7n7xxk" path="res://src/scripts/ball_rest_timer.gd" id="8_ob0n7"]
+[ext_resource type="AudioStream" uid="uid://cxurbblbw8n1y" path="res://assets/sounds/score.wav" id="11_k5trb"]
+
+[node name="Level" type="Node2D" unique_id=561748565]
+script = ExtResource("1_af42n")
+
+[node name="Background" type="TextureRect" parent="." unique_id=77025507]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_af42n")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=474624176]
+
+[node name="LeftScoreLabel" type="Label" parent="UI" unique_id=21434548]
+unique_name_in_owner = true
+offset_left = 128.0
+offset_top = 64.0
+offset_right = 168.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("3_5vox1")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightScoreLabel" type="Label" parent="UI" unique_id=1546775615]
+unique_name_in_owner = true
+offset_left = 472.0
+offset_top = 64.0
+offset_right = 512.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("3_5vox1")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountDownLabel" type="Label" parent="UI" unique_id=1883073113]
+process_mode = 3
+visible = false
+offset_left = 300.0
+offset_top = 176.0
+offset_right = 348.0
+offset_bottom = 272.0
+theme_override_colors/font_color = Color(0.37400013, 0, 0.68, 1)
+theme_override_fonts/font = ExtResource("3_5vox1")
+theme_override_font_sizes/font_size = 128
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" parent="UI" unique_id=1258895073 instance=ExtResource("4_p6v4a")]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+
+[node name="RetryMenu" parent="UI" unique_id=187644095 instance=ExtResource("5_5suky")]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+
+[node name="Boundaries" type="Node" parent="." unique_id=1652243384]
+
+[node name="Top" type="StaticBody2D" parent="Boundaries" unique_id=642740907]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Top" unique_id=1992337723]
+position = Vector2(320, 0)
+shape = ExtResource("4_ob0n7")
+
+[node name="Bottom" type="StaticBody2D" parent="Boundaries" unique_id=2020246998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/Bottom" unique_id=993503706]
+position = Vector2(320, 360)
+shape = ExtResource("4_ob0n7")
+
+[node name="LeftScoreZone" type="Area2D" parent="Boundaries" unique_id=2127687207]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftScoreZone" unique_id=1476391363]
+position = Vector2(0, 179.5)
+shape = ExtResource("5_p6v4a")
+
+[node name="RightScoreZone" type="Area2D" parent="Boundaries" unique_id=1249240]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightScoreZone" unique_id=1165480583]
+position = Vector2(640, 180)
+shape = ExtResource("5_p6v4a")
+
+[node name="Paddles" type="Node" parent="." unique_id=1372306149]
+
+[node name="LeftPaddle" parent="Paddles" unique_id=415939323 instance=ExtResource("2_xv147")]
+unique_name_in_owner = true
+position = Vector2(8, 176)
+scale = Vector2(3, 3)
+id = 0
+
+[node name="RightPaddle" parent="Paddles" unique_id=1542501267 instance=ExtResource("2_xv147")]
+unique_name_in_owner = true
+position = Vector2(632, 176)
+rotation = 3.1415927
+scale = Vector2(3, 3)
+
+[node name="Ball" parent="." unique_id=1952665124 instance=ExtResource("4_mpbj7")]
+position = Vector2(320, 176)
+scale = Vector2(2, 2)
+velocity = Vector2(200, 200)
+
+[node name="BallSpawnPosition" type="Marker2D" parent="." unique_id=335279038]
+position = Vector2(320, 176)
+
+[node name="BallRestTimer" type="Timer" parent="." unique_id=1083932160]
+process_mode = 3
+wait_time = 3.0
+script = ExtResource("8_ob0n7")
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=1851030002]
+process_mode = 3
+stream = ExtResource("11_k5trb")
+volume_db = -10.0

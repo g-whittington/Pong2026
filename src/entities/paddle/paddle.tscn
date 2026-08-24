@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://70hwcmaokalb"]
+
+[ext_resource type="Script" uid="uid://bf2vm3wqcjm1w" path="res://src/entities/paddle/paddle.gd" id="1_xp8wp"]
+[ext_resource type="Texture2D" uid="uid://cq8aapikbqdwq" path="res://assets/art/pong_player.png" id="2_g5exr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khsh5"]
+size = Vector2(1, 24)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=415939323]
+script = ExtResource("1_xp8wp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2133887838]
+position = Vector2(1, 0)
+scale = Vector2(0.5, 1)
+texture = ExtResource("2_g5exr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2035682857]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_khsh5")

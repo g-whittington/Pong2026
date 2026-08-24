@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dxv6xn3apg8e3"]
+
+[ext_resource type="Script" uid="uid://c4k4c7uiwwnek" path="res://src/entities/ball/ball.gd" id="1_m76u2"]
+[ext_resource type="Texture2D" uid="uid://d0vq5a7a6vmsi" path="res://assets/art/pong_ball.png" id="1_uv347"]
+[ext_resource type="AudioStream" uid="uid://bi4cpi6080ygm" path="res://assets/sounds/pong.wav" id="3_bl5x2"]
+[ext_resource type="AudioStream" uid="uid://bgao1pbadconu" path="res://assets/sounds/wall.wav" id="4_jlf5n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_khsh5"]
+radius = 6.0
+
+[node name="Ball" type="Area2D" unique_id=1840180204]
+script = ExtResource("1_m76u2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1019759164]
+texture = ExtResource("1_uv347")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1830283539]
+shape = SubResource("CircleShape2D_khsh5")
+debug_color = Color(0.9428984, 5.679429e-06, 0.6062963, 0.41960785)
+
+[node name="PaddleHitSound" type="AudioStreamPlayer" parent="." unique_id=961039591]
+stream = ExtResource("3_bl5x2")
+
+[node name="WallHitSound" type="AudioStreamPlayer" parent="." unique_id=381120256]
+stream = ExtResource("4_jlf5n")
+volume_db = -10.0
