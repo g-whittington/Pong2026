@@ -52,6 +52,8 @@ Welcome to my rendition of Pong! This is my first project in The 20 Games Challe
 
 - The art assets were made by myself using Aseprite 
 
+- The font comes from [Kenney](https://www.kenney.nl/)
+
 - Sound effects were gotten from [freesound.org](https://freesound.org) and edited with Audacity 
 
     - [paddle hit](https://freesound.org/people/designerschoice/sounds/805104/)
