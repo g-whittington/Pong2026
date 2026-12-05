@@ -2,6 +2,8 @@
 
 Welcome to my rendition of Pong! This is my first project in The 20 Games Challenge where I am recreating popular games to get better at game development as a whole.
 
+*Note: Some chanages have been made to experiment with collaboration in Git
+
 ## Gameplay & Controls 
 
 - Select the number of players to begin
@@ -56,6 +58,6 @@ Welcome to my rendition of Pong! This is my first project in The 20 Games Challe
 
 - Sound effects were gotten from [freesound.org](https://freesound.org) and edited with Audacity 
 
-    - [paddle hit](https://freesound.org/people/designerschoice/sounds/805104/)
-    - [wall hit](https://freesound.org/people/jchiledred/sounds/445840/)
-    - [score sound](https://freesound.org/people/Unlistenable/sounds/391539/)
+	- [paddle hit](https://freesound.org/people/designerschoice/sounds/805104/)
+	- [wall hit](https://freesound.org/people/jchiledred/sounds/445840/)
+	- [score sound](https://freesound.org/people/Unlistenable/sounds/391539/)
