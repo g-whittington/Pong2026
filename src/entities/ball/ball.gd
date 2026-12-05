@@ -55,4 +55,4 @@ func _on_body_entered(body: Node2D) -> void:
 
 		# follow same direction as paddle
 		if paddle.direction != 0:
-			velocity.y = abs(velocity.y) * paddle_direction	
+			velocity.y = abs(velocity.y) * paddle_direction

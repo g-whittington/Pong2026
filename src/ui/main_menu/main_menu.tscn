@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://c0tj24qwi4tu4" path="res://assets/fonts/Kenney Pixel.ttf" id="1_qkuje"]
 [ext_resource type="Script" uid="uid://dadthk7hh565l" path="res://src/ui/main_menu/main_menu.gd" id="1_qoywa"]
+[ext_resource type="Texture2D" uid="uid://hvkl0iptkhby" path="res://assets/art/speed.png" id="3_osdni"]
 
 [node name="MainMenu" type="Control" unique_id=1258895073]
 layout_mode = 3
@@ -39,6 +40,21 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_qkuje")
 theme_override_font_sizes/font_size = 64
 text = "Pong 2026"
+
+[node name="Title2" type="Label" parent="Background" unique_id=1937808778]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -157.0
+offset_top = 171.0
+offset_right = 55.0
+offset_bottom = 219.0
+grow_horizontal = 2
+scale = Vector2(0.10747964, 0.10747964)
+theme_override_fonts/font = ExtResource("1_qkuje")
+theme_override_font_sizes/font_size = 64
+text = "l was here"
 
 [node name="StartButton" type="Button" parent="Background" unique_id=854462453]
 layout_mode = 1
@@ -86,3 +102,9 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_qkuje")
 text = "Two Player"
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2087318998]
+position = Vector2(35, 170)
+rotation = 0.17934175
+scale = Vector2(0.04848501, 0.04848501)
+texture = ExtResource("3_osdni")
